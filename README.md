@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YouTube 댓글 시각화·분석
 
-## Getting Started
+Next.js 앱으로 YouTube Data API에서 댓글을 수집하고, OpenAI로 요약·감성 비율을 분석합니다. API 키는 서버 환경 변수에만 두며 브라우저로 전달되지 않습니다.
 
-First, run the development server:
+## 준비
+
+- Node.js 20 이상 권장
+- [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) 사용 설정 및 API 키
+- [OpenAI API](https://platform.openai.com/api-keys) 키
+
+## 로컬 실행
+
+1. 의존성 설치(이미 설치된 경우 생략):
+
+   ```bash
+   npm install
+   ```
+
+2. 환경 변수 파일 생성:
+
+   ```bash
+   copy .env.example .env.local
+   ```
+
+   macOS/Linux에서는 `cp .env.example .env.local`
+
+3. `.env.local`에 다음 변수를 채웁니다(값은 저장소에 커밋하지 마세요).
+
+   - `YOUTUBE_API_KEY`
+   - `OPENAI_API_KEY`
+
+   선택: `OPENAI_BASE_URL`, `OPENAI_MODEL`
+
+4. 개발 서버:
+
+   ```bash
+   npm run dev
+   ```
+
+   브라우저에서 [http://localhost:3000](http://localhost:3000) 을 엽니다.
+
+## 빌드
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
